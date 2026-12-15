@@ -1,0 +1,20 @@
+<aside class="sidebar" id="sidebarNav">
+  <div class="sidebar-brand">
+    <span>MENU UTAMA</span>
+    <button type="button" class="btn-close-sb" onclick="toggleSidebar()" aria-label="Tutup menu">✕</button>
+  </div>
+
+  <nav class="sidebar-menu">
+    <button type="button" class="nav-item active" data-page="pages/watermark.html" onclick="loadPage('pages/watermark.html', this)">
+      Watermark PDF
+    </button>
+    <button type="button" class="nav-item" data-page="pages/riwayat.html" onclick="loadPage('pages/riwayat.html', this)">
+      Riwayat Sheet
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span>User: <strong id="sidebarUserLabel">-</strong></span>
+    <button type="button" class="btn-danger" onclick="handleLogout()">Keluar</button>
+  </div>
+</aside>

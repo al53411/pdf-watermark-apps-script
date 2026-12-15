@@ -1,0 +1,26 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+    <label style="margin:0;">Riwayat Proses dari Google Sheet</label>
+    <button type="button" class="btn-secondary" onclick="loadLogsFromSheet()">Muat Riwayat Google Sheet</button>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>File PDF</th>
+          <th>Kertas</th>
+          <th>Transparan</th>
+          <th>Ukuran WM</th>
+          <th>Hal</th>
+        </tr>
+      </thead>
+      <tbody id="logTableBody">
+        <tr><td colspan="6">Memuat riwayat...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="status">Siap memuat riwayat.</div>

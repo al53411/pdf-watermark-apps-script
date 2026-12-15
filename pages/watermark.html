@@ -1,0 +1,67 @@
+<div class="grid">
+  <div class="card">
+    <label>1. Pilih File PDF</label>
+    <input type="file" id="pdfFile" accept="application/pdf" />
+
+    <div style="margin-top: 12px;">
+      <label>2. Pilih Logo Watermark (PNG / JPG)</label>
+      <input type="file" id="logoFile" accept="image/png,image/jpeg" />
+    </div>
+  </div>
+
+  <div class="card">
+    <label>3. Pengaturan Ukuran Kertas</label>
+    <select id="paperSize">
+      <option value="KEEP">Ikuti Ukuran Asli PDF</option>
+      <option value="A4">A4 (210 × 297 mm)</option>
+      <option value="LETTER">Letter (8.5 × 11 in)</option>
+      <option value="F4">F4 / Folio (210 × 330 mm)</option>
+      <option value="LEGAL">Legal (8.5 × 14 in)</option>
+    </select>
+
+    <div style="margin-top: 10px;">
+      <label>Orientasi Kertas (jika ganti ukuran)</label>
+      <select id="orientation">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+    </div>
+
+    <div class="row-inline">
+      <input type="checkbox" id="fitContent" checked />
+      <label for="fitContent" style="margin:0; font-weight:normal;">Sesuaikan skala konten halaman ke ukuran kertas baru</label>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <label>4. Transparansi Watermark <span id="opacityVal" class="val">35%</span></label>
+    <input type="range" id="opacity" min="0.05" max="1" step="0.05" value="0.35" oninput="updateLabels()" />
+
+    <label style="margin-top: 12px;">Sudut Rotasi <span id="angleVal" class="val">-30°</span></label>
+    <input type="range" id="angle" min="-90" max="90" step="5" value="-30" oninput="updateLabels()" />
+  </div>
+
+  <div class="card">
+    <label>5. Ukuran Watermark (% Lebar Halaman) <span id="sizeVal" class="val">45%</span></label>
+    <input type="range" id="wmSizePct" min="10" max="90" step="5" value="45" oninput="updateLabels()" />
+
+    <div class="row-inline">
+      <input type="checkbox" id="saveLogToSheet" checked />
+      <label for="saveLogToSheet" style="margin:0; font-weight:normal;">Catat riwayat proses ke Google Sheet DB</label>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button type="button" class="btn-primary" onclick="processPdf()">Proses &amp; Siapkan Preview</button>
+  <button type="button" class="btn-success" onclick="downloadResult()">Download PDF</button>
+</div>
+
+<div id="status">Siap memproses.</div>
+
+<div id="previewBox">
+  <strong>PDF siap dilihat:</strong>
+  <button type="button" class="btn-secondary" style="margin-left:10px;" onclick="openPreviewTab()">Buka Preview di Tab Baru</button>
+</div>
